@@ -1,0 +1,49 @@
+# Settings. Restart ClawMotion after a change. The names on the left must stay as they are.
+
+[models]                 # exactly these three are allowed
+haiku = "claude-haiku-5-5"
+sonnet = "claude-sonnet-5-6"
+strong = "claude-opus-5-6"      # only when a task is too hard for the others
+
+[listening]
+microphone = ""          # empty = Windows default
+wake_word = "Computer"
+always_on = true         # always listen while the app is open. false = only after "Computer"
+live = true              # start working while you are still speaking. false = after each pause
+assist = true            # Claude helps decide when a request is complete (slightly more tokens)
+pause_short = 0.12       # seconds until speech is turned into text
+pause_long = 0.7         # seconds until a sentence counts as finished
+pause_thinking = 1.6     # seconds when a sentence stops halfway ("... and then")
+session_timeout = 60     # seconds of silence until the session ends
+
+[corrections]            # heard wrong -> right (whole words only)
+"Fruity Loops" = "FL Studio"
+"F L Studio" = "FL Studio"
+"Channel Reck" = "Channel Rack"
+
+[display]
+color = "yellow"         # marker color: yellow, red, green, blue, purple, pink, white, black
+text_color = ""          # text color in markers, empty = chosen for you
+shortcut = "ctrl+alt+space"     # listening on and off
+place = ""               # position of the bar, saved when you move it
+show_bar = true          # small bar with an x to quit. false = only the icon next to the clock
+
+[programs]               # your own name -> name in the start menu
+# "Blender" = "Blender 5.3"
+
+[acting]
+speed = "normal"         # relaxed, normal or fast
+click_gap = 0.06         # seconds between two clicks in the same window
+ask_first = true         # ask before deleting, sending, installing and remembering. false = don't ask
+
+[watching]               # watching the screen
+picture_gap = 3          # automatic pictures: at most 1 every 3 seconds
+pictures_per_day = 100   # and at most this many per day
+error_help = true        # offer help when a new error message appears
+
+[private]                # protected: pictures, titles and button names of these programs are never sent to Claude
+processes = ["KeePass.exe", "KeePassXC.exe", "1Password.exe", "Bitwarden.exe", "ProtonPass.exe", "Dashlane.exe"]
+titles = ["Online Banking", "Mobile Banking", "Internet Banking", "E-Banking", "eBanking", "PayPal", "Venmo", "Wise", "Revolut", "Monzo", "Chase", "Bank of America", "Wells Fargo", "Citibank", "Capital One", "U.S. Bank", "PNC Bank", "TD Bank", "Barclays", "HSBC", "Lloyds", "NatWest", "Santander", "Nationwide", "American Express", "Coinbase", "TurboTax", "PostFinance", "TWINT", "Raiffeisen", "UBS", "N26", "ING", "Password Manager", "Bitwarden", "1Password"]
+
+[test]
+save_pictures = false    # test mode: keep the pictures that were sent in logs/

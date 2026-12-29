@@ -1,0 +1,4 @@
+process: Notepad.exe
+Save as, all in one answer without look: click_name "File", click_name "Save as", wait_window "Save as", type the name, key enter. Not ctrl+shift+s, that does not work here.
+KEYS
+ctrl+s save, ctrl+z undo, ctrl+a select all, ctrl+t new tab, ctrl+w close tab, ctrl+plus bigger text

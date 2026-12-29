@@ -1,0 +1,23 @@
+# Words on buttons and windows in languages other than English.
+# This is the only file with words that are not English, and it has to be that way: ClawMotion only listens to
+# English, but Windows, a shop or a bank page can be in another language on any PC. These words keep payments,
+# passwords and deleting protected there too. safety.py reads the file at the start. Without it ClawMotion does not run.
+# Written in lower case and without accents. More languages are welcome.
+
+ask = ["losch", "entfern", "papierkorb", "senden", "absenden", "sende", "versend", "verschick", "poste", "posten", "veroffentlich", "teilen",
+       "installier", "deinstallier", "ersetz", "uberschreib", "verwerf", "neustart", "herunterfahr", "formatier", "zurucksetz", "leeren", "einwillig", "zustimm"]
+ask_phrases = ["nicht speichern", "neu starten", "alles leeren", "ohne speichern", "alle akzeptieren", "alles akzeptieren"]
+never = ["kaufen", "kauf", "bezahl", "zahlungspflicht", "zahlung", "bestell", "uberweis", "echtzeitschutz"]
+never_phrases = ["zur kasse", "jetzt kaufen", "als admin", "virenschutz ausschalten"]
+whole_words = ["kauf", "sende", "poste"]
+exceptions = ["kaufmann", "installiert", "bestellnummer"]
+misread = ["loschen"]                     # text recognition sometimes reads a digit in the middle of it
+yes_buttons = ["ja", "weiter", "fortfahren", "bestatigen", "&ja", "zulassen"]
+office_formatting = ["formatier"]         # in Office this means font and color, never a disk
+password = ["kennwort", "geheim"]
+sign_in = ["anmeld", "einloggen"]
+discard = ["nicht speichern", "ohne speichern", "verwerf"]
+unsaved = ["nicht gespeichert", "ungespeichert"]
+inbox = ["posteingang"]
+# Banks that go by a name in another language: their windows are never shown to Claude (more in config.toml under [private])
+private_titles = ["Online-Banking", "Kantonalbank", "Sparkasse", "Volksbank", "Commerzbank", "Deutsche Bank", "Postbank", "Comdirect", "Consorsbank", "DKB", "Erste Bank"]

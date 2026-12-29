@@ -1,0 +1,9 @@
+process: EXCEL.EXE
+Going to a cell or range, ALWAYS like this, never click the cell itself (you would hit the wrong one and overwrite something): key f5, wait_window "Go To", type "C1", key enter. Then type the content, key enter. Range "A1:B3", whole column "B:B", whole row "1:1".
+Deleting a chart: click just inside the lower left corner of the chart (not on title or columns), key delete.
+After typing into a cell key enter, then the cell below is active.
+A new sheet is shift+f11, ctrl+n would be a whole new workbook.
+Bold: select the cells, then click_name "Bold".
+KEYS
+shift+f11 new sheet, ctrl+n new workbook, ctrl+s save, ctrl+z undo
+ctrl+c copy, ctrl+v paste, f2 edit cell, delete deletes the content

@@ -1,0 +1,9 @@
+process: explorer.exe
+Always open folders with open "Desktop/NAME" and create them with new_folder.
+Deleting means recycle bin (key delete). Deleting permanently is blocked.
+KEYS
+ctrl+c copy, ctrl+x cut, ctrl+v paste, ctrl+z undo, ctrl+a select all
+f2 rename, f5 reload, alt+enter properties
+alt+left back, alt+right forward, alt+up one level up
+ctrl+l address bar, ctrl+f search, ctrl+t new tab, ctrl+w close tab, ctrl+n new window
+ctrl+shift+2 large icons, ctrl+shift+6 details, alt+p preview

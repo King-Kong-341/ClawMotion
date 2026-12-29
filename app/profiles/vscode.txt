@@ -1,0 +1,6 @@
+process: Code.exe
+There is often a chat (Copilot) on the right. If the keyboard focus is there, ctrl+n and typed text go into the chat instead of the code: first click into the editor in the middle. If none is open: menu File, then "New Text File", then look.
+Always write code into the editor area, never into the chat and never into the terminal.
+KEYS
+ctrl+numplus bigger, ctrl+num- smaller (ctrl+plus does not work here), ctrl+s save, ctrl+f find, ctrl+z undo
+ctrl+b sidebar, ctrl+p open file, f1 command by name, ctrl+w close tab

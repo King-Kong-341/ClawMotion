@@ -1,0 +1,16 @@
+process: FL64.exe, FL.exe
+In the Channel Rack the 16 step buttons alternate between gray and reddish in groups of four.
+That is only decoration. Steps that are on light up brightly. A click toggles.
+A right click on a step turns it off.
+ADDING A SOUND: drag the sound from the browser (left) with drag straight to an empty spot in the Channel Rack. That creates a new channel.
+Dragged onto an existing channel, the sound replaces that channel.
+If the Channel Rack is closed, first key f6, then look. If the browser is closed, first key alt+f8, then look.
+Another way: right_click on the sound, then "Open in new channel" in the menu.
+Enter in the browser replaces the selected channel, so it does not add anything.
+KEYS
+space start/stop, ctrl+space start/pause, l switch pattern/song
+f5 playlist, f6 Channel Rack, f7 piano roll, f9 mixer, alt+f8 browser, f8 plugin picker
+ctrl+f search in the browser, f3 next match
+ctrl+s save, ctrl+z last change back and forth again, ctrl+alt+z step by step back
+f4 new empty pattern with name, ctrl+f4 new empty pattern, ctrl+shift+c copy pattern
+alt+c copy selected channels, alt+delete delete selected channels

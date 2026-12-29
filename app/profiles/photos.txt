@@ -1,0 +1,3 @@
+process: photos.exe
+The next or previous picture: if no arrow is visible at the edge, Photos does not flip through (key right does nothing then). In that case bring the folder with the pictures to the front with window, look, and open the picture next to it with open "FOLDER/NAME".
+Photos saves rotating into the file by itself.

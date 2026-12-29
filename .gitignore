@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+app/models/
+app/logs/
+app/profiles/wishes.txt
+tools/
+build/
+dist/
+.env
+*.log
+.credentials.json

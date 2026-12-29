@@ -1,0 +1,6 @@
+process: POWERPNT.EXE
+Title and content are separate fields: first click into the right field ("Click to add title", "Click to add text"), then type.
+Keywords go into the field "Click to add text", all in one type with \n in between. Never into the title field.
+If the slide is empty and only "new slide" was asked for: click_name "New Slide" or ctrl+m.
+KEYS
+ctrl+m new slide, ctrl+s save, ctrl+z undo, ctrl+a select all, f5 start the presentation, esc end it

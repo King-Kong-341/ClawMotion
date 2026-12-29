@@ -1,0 +1,13 @@
+process: chrome.exe, msedge.exe, brave.exe, firefox.exe
+Always open websites with open "ADDRESS", never type the address.
+"Search for X" means the page that is open (Wikipedia, shop, YouTube): click into its search field, type, enter. Wikipedia also works directly: https://en.wikipedia.org/w/index.php?search=WORD
+Only if no page with its own search is open or the user says Google: https://www.google.com/search?q=WORD+WORD
+YouTube search: https://www.youtube.com/results?search_query=WORD+WORD
+After opening a page write look if you should click something on it.
+YouTube video: the key f is full screen, k starts and pauses.
+KEYS
+ctrl+t new tab, ctrl+w close tab, ctrl+shift+t bring back closed tab
+ctrl+tab next tab, ctrl+shift+tab previous tab, ctrl+1 to ctrl+8 certain tab, ctrl+9 last tab
+alt+left back, alt+right forward, f5 reload, f11 full screen of the browser
+ctrl+l address bar, ctrl+f find on the page, ctrl+d bookmark
+ctrl+h history, ctrl+j downloads, ctrl+p print, esc stop loading

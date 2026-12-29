@@ -1,0 +1,19 @@
+process: blender.exe, blender-launcher.exe
+Keys work in the area the mouse pointer is over. If a color window is open or THE USER'S MOUSE POINTER is outside the 3D view, first click into it before the key: on the object if it should stay selected, otherwise on empty space. Only then.
+If a splash screen with file templates is in the middle after the start, first key escape. Never click on it, that opens another template.
+Adding an object, all in one answer without look: click in the middle of the 3D view, key shift+a, wait_calm, type "uv sphere" (cube, plane, cylinder, cone, torus, monkey), wait_calm, key enter. It is selected afterwards.
+Choosing another object: click the object itself in the 3D view, then the mouse is in the right place too. If the one that is meant already has an orange outline, do not click at all, only the keys.
+Moving, rotating, scaling the selected object in numbers: key g, key x, type "2", key enter (right is x, back y, up z). Rotate: r, z, "45". Bigger: s, "2". Or change the numbers in the sidebar (n).
+Color of an object: click the object, in the icon column of the properties on the right the lowest round icon (Material), then "New", then click the color field next to "Base Color", look. In the color window double-click the field "Hex", ctrl+a, type "FF0000", key enter. Colors are only visible in the material preview: round third icon at the very top right of the 3D view.
+Command by name: key f3, then the English command with type, then wait_calm and key enter.
+Turning the view, only with these keys: num1 front, num3 right, num7 top, num0 camera, num5 perspective on and off.
+KEYS
+shift+a add object, tab edit mode, f2 rename, f9 adjust last action
+a select all, alt+a select nothing, ctrl+i invert selection
+h hide, alt+h show again, shift+h hide everything else
+t toolbar, n sidebar, ctrl+space area large
+In edit mode: 1 points, 2 edges, 3 faces
+i insert keyframe, alt+i remove keyframe
+f12 render image, f11 show rendered image
+ctrl+s save, ctrl+o open, ctrl+n new, ctrl+z undo, ctrl+shift+z redo
+x delete with confirmation, delete deletes without confirmation

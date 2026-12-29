@@ -1,0 +1,6 @@
+process: WINWORD.EXE
+For formatting first select the text, then use the button with click_name (Bold, Italic, Underline).
+Pasting or typing while something is still selected replaces the selection: first key ctrl+end.
+KEYS
+ctrl+a select all, ctrl+s save, ctrl+z undo, ctrl+n new document
+ctrl+c copy, ctrl+v paste, ctrl+p print, ctrl+enter new page

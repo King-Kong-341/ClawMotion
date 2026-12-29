@@ -1,0 +1,5 @@
+process: mspaint.exe
+First choose the color, then the tool or shape, then drag. Shapes are only outlines, click into them with Fill afterwards.
+Text: choose the color, click_name "Text", draw a wide field with drag (big enough for the text, 48 point needs a height of about 90 points), type immediately, then key ctrl+a, click_name "Font size", key ctrl+a, type "48", key enter. Never set the size before typing, it does not apply then.
+Afterwards click next to the field on the white area so that the text is fixed.
+Plan everything in one answer, only look once at the end.

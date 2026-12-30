@@ -16,7 +16,7 @@
 | Your voice | Turned into text on your PC. Only text is sent | Audio goes straight into the model |
 | The screen | Single pictures, only when needed | Live video of the whole desktop |
 | Listening without speaking | Silence uses no tokens. Overheard talk does | Background listening counts toward usage |
-| How far a plan goes | No fixed number, see [Token use](TOKENS.md) | About 5 hours a week on Pro 100, if used for nothing else |
+| How far a plan goes | On Claude Pro, 2 hours with one request per minute take an estimated 8 to 10% of the 5-hour limit, see [Token use](TOKENS.md) | About 5 hours a week on Pro 100, if used for nothing else |
 | Speed | First action typically about 2.3 seconds after you stop talking, on one PC | No comparable figure. OpenAI reports about 2 minutes per task in its own benchmark, over 5 times faster than its earlier computer use |
 | Before risky actions | Asks before deleting, sending and installing. Paying and passwords are blocked | Asks and pauses before certain actions, such as sending messages or deleting permanently |
 | Emergency stop | Esc twice, "Stop", mouse, red button | Stop button, Esc twice on Mac, mouse or typing can pause it |

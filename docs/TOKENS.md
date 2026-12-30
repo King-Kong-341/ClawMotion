@@ -2,28 +2,33 @@
 
 [Back to the overview](../README.md)
 
-**In short:** at Anthropic's API list prices, an average spoken request would be worth **about 1.5 to 2 US cents**. You don't pay that amount. It uses the limits of the Claude plan you already have, and many simple commands use nothing at all.
+**In short:** on a Claude **Pro** plan, half an hour of normal use takes about **2 to 3% of your 5-hour limit**. Listening quietly takes nothing.
 
-## Is that a lot?
+## How much of my limit does it use?
 
-| Compared by API list price | Worth about |
-|---|---|
-| "Scroll down", "Turn the volume down" | often $0, handled on your PC |
-| One average ClawMotion request | $0.014 to $0.022 |
-| 100 ClawMotion requests | $1.40 to $2.20 |
-| One day of programming with Claude Code, average per developer | [$13, according to Anthropic](https://code.claude.com/docs/en/costs) |
+With one spoken request per minute, on the Pro plan:
 
-So one average day of programming with Claude Code is worth as much as roughly 600 to 900 spoken requests.
+| Time in use | Spoken requests | 5-hour limit | Weekly limit |
+|---|---|---|---|
+| 30 minutes | 30 | **2 to 3%** | less than 1% |
+| 1 hour | 60 | **4 to 5%** | about 1% or less |
+| 2 hours | 120 | **8 to 10%** | about 1%, at most 2% |
+| 4 hours | 240 | **16 to 20%** | about 2%, at most 4% |
 
-Most of the saving comes from choosing the right model for each step. The same tokens, priced for one model only:
+Your use depends on what you ask for:
 
-| Model | Per request | |
-|---|---|---|
-| **ClawMotion's mix** (two thirds Haiku, one third Sonnet, 1% Opus) | **$0.014 to $0.022** | |
-| Everything with Claude Sonnet | $0.029 to $0.046 | about 2 times as much |
-| Everything with Claude Opus | $0.058 to $0.093 | about 4 times as much |
+- **Less:** simple commands such as "Scroll down" often use nothing, because your PC handles them. Pauses use nothing.
+- **More:** long tasks, precise aiming, creative work and conversations near the microphone. The busiest half hour in our log would have taken about 5% of the 5-hour limit.
 
-**How we calculated this:** 209 requests with 1,031 answers from Claude, December 28 to 30, 2026, one PC, including test sessions and starting the app, at Anthropic's [prices](https://platform.claude.com/docs/en/about-claude/pricing) of December 30, 2026. The low figure counts all new input at the normal price, the high one at the price for storing it for an hour. The model comparison is a calculation, not a second test: another model might need more or fewer steps. We don't have measurements of other voice control programs, so we don't claim to use less than they do.
+Larger plans have higher limits, so the share is smaller there. We only measured Pro.
+
+**How we measured this:** on December 30, 2026 we sent Claude the same amount and the same mix of models as about 108 average requests, and read the plan limits before and after. The 5-hour limit went from 13% to 21%, the weekly limit from 66% to 67%. An average request comes from the activity log of one PC: 209 requests with 1,031 answers from Claude, December 28 to 30, 2026, including test sessions. This includes a little other use of the same account at that time. The limits are only shown in whole percent, so the weekly numbers are rough. The table is calculated from this one measurement. Anthropic can change the limits at any time.
+
+## Why it doesn't use more
+
+ClawMotion picks a model for each step: two thirds of the answers come from the small Claude Haiku, one third from Sonnet and only 1% from Opus. Compared by Anthropic's [price list](https://platform.claude.com/docs/en/about-claude/pricing), the same tokens would weigh about **2 times as much** with Sonnet alone and about **4 times as much** with Opus alone. That is a calculation, not a second test.
+
+We haven't measured other voice control programs, so we don't claim to use less than they do.
 
 ## Measured numbers
 
@@ -36,7 +41,7 @@ From the same 209 requests. Your numbers will differ.
 | One question to Claude with a picture, typical | about 3,000 new, 70 to 170 of them output |
 | One question without a picture, typical | up to about 1,400 new |
 
-Cached tokens are parts Claude has already read, such as the instructions. At list prices they cost 5 to 10% of new ones.
+Cached tokens are parts Claude has already read, such as the instructions. In Anthropic's price list they count 5 to 10% of new ones.
 
 In an earlier count, about a quarter of the requests (54 of 197) turned out to be talk that was not meant for the PC. ClawMotion now drops clear small talk on your PC, before anything is sent. It is careful: a single word it doesn't know as everyday talk is enough to ask Claude. So some talk still costs tokens, and it's best to **mute the microphone during conversations**. Nearly all of the numbers above were measured before this change.
 
@@ -54,7 +59,7 @@ These examples are estimates based on the measured numbers.
 
 ## And my plan?
 
-Usage counts toward the limits of your Claude plan, together with your other use of Claude. Anthropic doesn't publish a fixed number of tokens per plan, so we can't promise how many hours you get, and list prices can't be converted into a share of your plan. ClawMotion tells you when a limit is close. Simple commands keep working after that.
+Usage counts toward the limits of your Claude plan, together with your other use of Claude. Anthropic doesn't publish a fixed number of tokens per plan, so the percentages above are a guide, not a promise. ClawMotion tells you when a limit is close. Simple commands keep working after that.
 
 ## How it saves
 

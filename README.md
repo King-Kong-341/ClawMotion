@@ -73,15 +73,15 @@ More, with a diagram: [How it works](docs/HOW_IT_WORKS.md).
 
 ## What does it cost?
 
-ClawMotion is free. It uses the Claude plan you already have, and it is built to use little of it:
+ClawMotion is free. It uses the Claude plan you already have. This is about how much of a **Pro** plan it takes, with one spoken request per minute:
 
-| Compared by API list price | Worth about |
-|---|---|
-| A simple command, such as "Scroll down" | often $0, handled on your PC |
-| An average spoken request | 1.5 to 2 US cents |
-| A day of programming with Claude Code, average per developer | [$13, according to Anthropic](https://code.claude.com/docs/en/costs) |
+| Time in use | Spoken requests | 5-hour limit | Weekly limit |
+|---|---|---|---|
+| 30 minutes | 30 | **2 to 3%** | less than 1% |
+| 1 hour | 60 | **4 to 5%** | about 1% or less |
+| 2 hours | 120 | **8 to 10%** | about 1%, at most 2% |
 
-You don't pay these amounts, they only show the proportion. How this was measured, and what uses more: [Token use](docs/TOKENS.md).
+Listening quietly uses nothing, and simple commands such as "Scroll down" often don't either. Long tasks use more. How this was measured: [Token use](docs/TOKENS.md).
 
 ## Can I trust it?
 

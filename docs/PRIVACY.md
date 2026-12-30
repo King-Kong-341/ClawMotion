@@ -38,7 +38,7 @@ Your sign-in belongs to your own Claude Code and is stored by it. ClawMotion doe
 
 ## Whose Claude account is used?
 
-Only yours. ClawMotion starts the Claude Code on your PC, with your sign-in. There is no key, password or account in the code or in the setup. We searched both, including every file inside the setup and all earlier versions of the code. We also ran it with an empty Claude folder: Claude answered "Not logged in" and did nothing.
+Only yours. ClawMotion starts the Claude Code on your PC, with your sign-in. There is no key, password or account in the code or in the setup. We searched both, including every file inside the setup and all earlier versions of the code. We also ran the installed app with an empty Claude folder, like on a new PC: it asked for a sign-in, did nothing without one and used 0 tokens.
 
 **If you use an API key:** when the Windows environment variable `ANTHROPIC_API_KEY` is set on your PC, Claude Code can use that key, and then you pay per use. If you want to use your plan instead, remove the variable.
 

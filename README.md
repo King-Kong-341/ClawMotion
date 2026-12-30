@@ -73,7 +73,15 @@ More, with a diagram: [How it works](docs/HOW_IT_WORKS.md).
 
 ## What does it cost?
 
-ClawMotion is free. It uses your own Claude plan. A spoken request takes about 8,000 new tokens on average, simple commands often none. The numbers and how they were measured: [Token use](docs/TOKENS.md).
+ClawMotion is free. It uses the Claude plan you already have, and it is built to use little of it:
+
+| Compared by API list price | Worth about |
+|---|---|
+| A simple command, such as "Scroll down" | often $0, handled on your PC |
+| An average spoken request | 1.5 to 2 US cents |
+| A day of programming with Claude Code, average per developer | [$13, according to Anthropic](https://code.claude.com/docs/en/costs) |
+
+You don't pay these amounts, they only show the proportion. How this was measured, and what uses more: [Token use](docs/TOKENS.md).
 
 ## Can I trust it?
 
@@ -82,6 +90,7 @@ You are about to let a program listen and use your mouse. You should be careful,
 - **All code is here**, including the source of the setup program ([installer/Setup.cs](installer/Setup.cs)). You can [build the setup yourself](docs/INSTALL.md#build-the-setup-yourself).
 - **Nearly everything is included.** The setup contains Python, all packages and speech recognition, unchanged from their publishers and checked against checksums fixed in this repository. Only Claude Code is not included: ClawMotion uses the one on your PC. The setup also checks itself and stops if the file is damaged.
 - **Your voice stays on your PC.** Only the recognized text goes to Claude, with window titles, button names and sometimes a picture. **This includes conversations near the microphone.** Read [Privacy and safety](docs/PRIVACY.md) before you install.
+- **Your own Claude account, nobody else's.** There is no key, password or account inside ClawMotion. Without your own sign-in, Claude doesn't answer.
 - **No server of ours, no telemetry.** ClawMotion itself only talks to Anthropic, apart from the programs and websites you ask it to open.
 - **Some things are blocked in code:** entering passwords, paying, administrator rights, security settings and typing into terminals.
 - **It asks first** before deleting, sending or installing.

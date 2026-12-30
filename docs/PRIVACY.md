@@ -36,6 +36,12 @@ Pictures are kept in memory only, never on disk. For questions like "What did I 
 
 Your sign-in belongs to your own Claude Code and is stored by it. ClawMotion does not read or copy it. Never share the `logs` folder.
 
+## Whose Claude account is used?
+
+Only yours. ClawMotion starts the Claude Code on your PC, with your sign-in. There is no key, password or account in the code or in the setup. We searched both, including every file inside the setup and all earlier versions of the code. We also ran it with an empty Claude folder: Claude answered "Not logged in" and did nothing.
+
+**If you use an API key:** when the Windows environment variable `ANTHROPIC_API_KEY` is set on your PC, Claude Code can use that key, and then you pay per use. If you want to use your plan instead, remove the variable.
+
 ## What is blocked
 
 These rules are in the program itself ([safety.py](../app/safety.py)), not just a request to the AI:

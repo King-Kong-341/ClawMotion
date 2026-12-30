@@ -8,6 +8,18 @@
 
 Free and open source, about 650 MB, everything it needs is inside.
 
+## How much of my Claude limit does it use?
+
+**Only a little.** ClawMotion uses the Claude plan you already have, there is nothing extra to pay. Our estimate for a **Pro** plan, with one spoken request per minute:
+
+| Time in use | Spoken requests | 5-hour limit | Weekly limit |
+|---|---|---|---|
+| 30 minutes | 30 | **2 to 3%** | less than 1% |
+| 1 hour | 60 | **4 to 5%** | about 1% or less |
+| 2 hours | 120 | **8 to 10%** | about 1%, at most 2% |
+
+Listening quietly uses nothing, and simple commands such as "Scroll down" often don't either. Long tasks use more. How this was measured: [Token use](docs/TOKENS.md).
+
 ## Install in three steps
 
 1. **Open** the downloaded file `ClawMotion-Setup.exe`.
@@ -70,18 +82,6 @@ More examples: [How to use it](docs/USAGE.md).
 4. ClawMotion looks at the result and tries another way if something didn't work.
 
 More, with a diagram: [How it works](docs/HOW_IT_WORKS.md).
-
-## What does it cost?
-
-ClawMotion is free. It uses the Claude plan you already have. This is about how much of a **Pro** plan it takes, with one spoken request per minute:
-
-| Time in use | Spoken requests | 5-hour limit | Weekly limit |
-|---|---|---|---|
-| 30 minutes | 30 | **2 to 3%** | less than 1% |
-| 1 hour | 60 | **4 to 5%** | about 1% or less |
-| 2 hours | 120 | **8 to 10%** | about 1%, at most 2% |
-
-Listening quietly uses nothing, and simple commands such as "Scroll down" often don't either. Long tasks use more. How this was measured: [Token use](docs/TOKENS.md).
 
 ## Can I trust it?
 

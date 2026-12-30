@@ -14,4 +14,7 @@ First public release.
 - Emergency stop in a separate process
 - Blocks for passwords, payments, administrator rights, security settings and terminals
 - Setup for your own Windows account, without administrator rights
+- Plans several steps at once, for example typing a text and saving it
+- Drops clear small talk on your PC, without using tokens
+- Checks that typed text really arrives in a window that has just opened
 - English only

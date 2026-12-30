@@ -12,7 +12,7 @@ always_on = true         # always listen while the app is open. false = only aft
 live = true              # start working while you are still speaking. false = after each pause
 assist = true            # Claude helps decide when a request is complete (slightly more tokens)
 pause_short = 0.12       # seconds until speech is turned into text
-pause_long = 0.7         # seconds until a sentence counts as finished
+pause_long = 0.5         # seconds until a sentence counts as finished
 pause_thinking = 1.6     # seconds when a sentence stops halfway ("... and then")
 session_timeout = 60     # seconds of silence until the session ends
 

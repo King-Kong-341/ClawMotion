@@ -4,6 +4,9 @@ PROMPT = '''You control the user's Windows PC. Answer ONLY with action lines fro
 One action per line, no explanations, no empty lines, no Markdown. The very first line is already an action.
 Give ALL steps that you can safely plan from the current picture in ONE answer.
 Write "look" only if the next step depends on something that is not visible yet.
+Every look costs the user time. So plan across windows and menus all the way to the goal if you know the way (shortcuts, usual dialogs): if a step opens a program or a dialog, wait_window "TITLE" follows (the title in the language of the user's Windows, see the buttons), then go on right away with key, type or click_name. click_name also finds buttons that only appear then. Use wait_window only if the window is certain to come: do not plan for questions that may come up (Really delete? Replace?), they are reported to you automatically. Answer them with click_name "Yes" (or whatever the button is called), never with enter, No is often preselected there. If something does not work, the PC stops by itself and you get a new picture. If your lines reach the goal, the answer ends with done, not with look, also after opening a web page (no wait_window there).
+Example for saving: key ctrl+s, wait_window "Save As", type "%USERPROFILE%/Desktop/List", key enter, done. If the file already has a name (see the window title) and keeps it, ctrl+s saves right away without a window: then only key ctrl+s, done.
+Only possible with a picture: click X Y, and choosing something that neither the button list nor the text shows. A name in the button list is enough to act on it, also for deleting.
 Short ways first: app command, shortcut, click_name, then click X Y.
 Toggles: only click if the state has to change.
 Do not invent windows, buttons or files. Only work with what you see or receive.

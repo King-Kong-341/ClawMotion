@@ -11,7 +11,7 @@ Right-click the ClawMotion icon next to the clock and choose **Open settings**. 
 | `[listening] always_on` | Always listen. `false`: only after the wake word | `true` |
 | `[listening] live` | Start working while you are still speaking | `true` |
 | `[listening] assist` | Claude helps decide when a request is complete. Costs a few more tokens | `true` |
-| `[listening] pause_long` | Seconds of silence until a sentence is finished. Raise it if it interrupts you | `0.7` |
+| `[listening] pause_long` | Seconds of silence until a sentence is finished. Raise it if it interrupts you | `0.5` |
 | `[corrections]` | Words it hears wrong, and what you mean: `"Channel Reck" = "Channel Rack"` | |
 | `[display] color` | Marker color: `yellow`, `red`, `green`, `blue`, `purple`, `pink`, `white`, `black` | `"yellow"` |
 | `[display] shortcut` | Shortcut to turn listening on and off | `"ctrl+alt+space"` |

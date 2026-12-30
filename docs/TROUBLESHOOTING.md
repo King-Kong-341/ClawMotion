@@ -7,7 +7,7 @@
 | **It doesn't hear me** | Check that the microphone on the bar isn't crossed out. In Windows sound settings, choose the right microphone as default. In Settings > Privacy & security > Microphone, allow desktop apps to use it |
 | **It reacts to videos or music** | Use a headset, or mute it |
 | **It misunderstands a word** | Add it under `[corrections]` in the [settings](SETTINGS.md) |
-| **It interrupts me** | Raise `pause_long`, for example to `1.0` |
+| **It interrupts me** | Raise `pause_long`, for example to `0.8` |
 | **It ignores me** | Speak English and say clearly what should happen. Or start with "Computer" |
 | **It clicks next to the target** | Give it a hint: "Remember for this program: ..." |
 | **It can't control one window** | That window probably runs as administrator. This is blocked on purpose |

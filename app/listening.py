@@ -68,6 +68,24 @@ def for_the_pc(text):
     return clear_command(text) or is_question(text) or bool((WISHING.search(text) or re.search(r"\byou (?:can|could|may|should)\b", text, re.I)) and PC_THING.search(text)) or bool(NEEDS.search(text)) and not ADDRESSED.search(text)
 
 
+# Chatter is dropped only if EVERY word comes from these lists and at least one of them is clearly about everyday life. A single unknown word
+# ("cart", "layer", a program) is enough to let Claude decide. A list of exceptions could never be complete.
+_EVERYDAY = frozenset("""groceries grocery eaten ate cooked dinner lunch breakfast slept asleep woke showered cinema school dentist doctor hospital bakery gym holidays teeth brushed laundry jacket shoes
+    headache fever sick ill tired mom mum mommy mummy dad daddy honey guys welcome bye goodbye grandma grandpa church swimming""".split())
+_COMMON = frozenset("""i m ve s re d ll t you he she it we they me him her us them my your his our their the a an and or but then because that as if of to in into on at by from with about for up out over home
+    have has had haven hasn hadn is are was were am be been isn aren wasn weren did didn do does don not no yes yeah so very really just all today yesterday last night week weekend early late long already yet still
+    said told asked went go going gone came come coming called met drove walked sat laughed cried together outside boring nice lovely funny hot cold bad good badly well brother sister mother father friend friends
+    hello hi hey oh okay new day got bought downstairs""".split())
+
+
+def only_chatter(text):
+    """So clearly people talking to each other that Claude does not even need to see it? When in doubt: no."""
+    w = re.findall(r"[^\W\d_]+", text.lower())
+    if len(w) < 4 or re.search(r"\d", text) or not sounds_like_chat(text) or for_the_pc(text) or any(x.lower() in w for x in NAMES):
+        return False
+    return all(x in _EVERYDAY or x in _COMMON for x in w) and any(x in _EVERYDAY for x in w)
+
+
 def seam(text, resume=False):
     """Where does the first complete task end while the user is still talking? (end, start of the rest) or None.
     resume: a task already came before in the same flow of speech, then one without a verb in front counts too."""
@@ -173,11 +191,11 @@ class PauseDetector:
     """Pure logic: speech probability in, events out (start, short, resume, long)."""
 
     def __init__(self, short=0.2, long=0.7):
-        self.short, self.long = short, long; self.speaking = False; self.quiet = 0.0; self.loud = 0.0; self.reported = False; self.wait = 0.0; self.finished = False
+        self.short, self.long = short, long; self.speaking = False; self.quiet = 0.0; self.loud = 0.0; self.reported = False; self.wait = 0.0; self.finished = False; self.computing = False
 
     def step(self, p, dt=CHUNK / RATE):
         if p >= 0.5:
-            self.loud += dt; was_ = self.reported; self.quiet = 0.0; self.reported = False; self.wait = 0.0; self.finished = False
+            self.loud += dt; was_ = self.reported; self.quiet = 0.0; self.reported = False; self.wait = 0.0; self.finished = self.computing = False
             if not self.speaking and self.loud >= 0.09:
                 self.speaking = True; self.wait = 0.0; return "start"
             return "resume" if was_ else None
@@ -185,10 +203,10 @@ class PauseDetector:
             self.loud = 0.0; return None
         if p < 0.35:
             self.quiet += dt
-        if self.quiet >= (min(self.long, 0.4) if self.finished else max(self.long, self.wait)):
+        if self.quiet >= (min(self.long, 0.4) if self.finished else max(self.long, self.wait, 0.7 if self.computing else 0)):  # computing: the text is not there yet, the sentence may have stopped halfway
             self.speaking = False; self.loud = self.quiet = 0.0; self.reported = False; return "long"
         if self.quiet >= self.short and not self.reported:
-            self.reported = True; return "short"
+            self.reported = self.computing = True; return "short"
         return None
 
 
@@ -389,7 +407,7 @@ class Listener(threading.Thread):
                 raise OSError("no sound")
 
     def _listen(self, pieces):
-        p = PauseDetector(self.cfg.get("pause_short", 0.12), self.cfg.get("pause_long", 0.7)); ago = deque(maxlen=12); self.audio = []; end_t = 0.0; upcoming = 0.0
+        p = PauseDetector(self.cfg.get("pause_short", 0.12), self.cfg.get("pause_long", 0.5)); ago = deque(maxlen=12); self.audio = []; end_t = 0.0; upcoming = 0.0
         self.pauses = p
         for x in pieces:
             now = time.perf_counter()
@@ -452,8 +470,11 @@ class Listener(threading.Thread):
                         self.pauses.wait = self.cfg.get("pause_thinking", 1.6)
                     elif self.live and (COMMAND.match(text) or is_question(text)) and not WHOLE.match(text) and not MUSIC_REQUEST.search(text):
                         self.pauses.finished = True  # complete task: do not wait any longer
+                    self.pauses.computing = False
             if kind == "long" and nr == nr_text and nr != done:
                 self._finished(text, end_t)
+
+    called = False  # did the last sentence start with "Computer"?
 
     def _while_speaking(self, nr, audio, end_t):
         """While the user is talking: cut off finished tasks at the front and send them right away."""
@@ -537,4 +558,4 @@ class Listener(threading.Thread):
         self.latest = time.perf_counter()
         if SESSION_END.fullmatch(t.strip().rstrip(".!")):
             self.finish(); return
-        self.status_("text", t); self.sentence(t, end_t)
+        self.called = n is not None; self.status_("text", t); self.sentence(t, end_t)

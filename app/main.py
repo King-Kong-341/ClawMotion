@@ -2,13 +2,14 @@
 import json, os, re, sys, threading, time
 from collections import Counter
 import numpy as np
+from rapidfuzz import fuzz
 import win
 win.enable_dpi()  # must happen before anything else, otherwise clicks land in the wrong place
 import actions, brain, usage_log, paths, router, safety, connection
 from prompts import PROMPT_MUSIC
 from actions import Action, Executor, LineStream, Starter
 from watching import Eyes, Watcher, Context, pack_picture
-from listening import ADDRESSED, READINGS, LEADING, _core, for_the_pc, clear_command, sounds_like_chat, set_names
+from listening import ADDRESSED, READINGS, LEADING, _core, for_the_pc, clear_command, sounds_like_chat, set_names, only_chatter
 from actions import NOT_A_PROGRAM
 from emergency_stop import EmergencyStop
 from audio import sound_playing
@@ -194,6 +195,8 @@ class Agent:
                 self.ui("note", "I only understand English."); return
         if way is None and self._handle_answer(text, end_t):
             return
+        if way is None and end_t is not None and self._chatter(text):
+            usage_log.write("chatter", words=len(text.split())); self.ui("text", "I'm listening"); return
         with self.lock:
             if not self.running.is_set():
                 self.pointer = win.pointer()  # this is where the user points. During work the agent moves the mouse itself
@@ -264,6 +267,16 @@ class Agent:
             n = next((i for i, x in enumerate(self.waiting) if router.music(x, window, bool(self.executor.last_song))), len(self.waiting))
             fresh = self.waiting[:n]; del self.waiting[:n]
         return fresh
+
+    called = staticmethod(lambda: False); dropped = ("", -999.0)
+
+    def _chatter(self, text):
+        """Clear chatter is not sent to Claude at all. Only while always listening and only if nothing is open that the sentence could refer to.
+        If the user says the same thing again right away, it was meant for the PC after all."""
+        if not self.always_on or self.called() or self.running.is_set() or self._open_question() or self.watches or self.timers or self.following or time.monotonic() - self.done_t < 60 or text in READINGS or not only_chatter(text):
+            return False
+        core, t = self.dropped; self.dropped = (_core(text), time.monotonic())
+        return not (time.monotonic() - t < 30 and fuzz.ratio(core, _core(text)) > 75)
 
     @staticmethod
     def _unsure_heard(text):
@@ -705,7 +718,7 @@ def main():
             ui.notify("live", d)
         elif kind == "error":
             ui.notify("text", d); ui.notify("note", d); usage_log.write("error", where="Listening", text=d)
-    h = parts["h"] = Listener(config, a.task, a.immediate, a.stop, status_); h.busy = a.running.is_set; h.question_open = lambda: a.emergency_stop.asked() is not None; h.think_ahead = a.think_ahead; h.on_pause = a.prepare; h.assist_with = a.brain.complete_until if config.get("listening", {}).get("assist", True) else None; h.start()
+    h = parts["h"] = Listener(config, a.task, a.immediate, a.stop, status_); h.busy = a.running.is_set; a.called = lambda: h.called; h.question_open = lambda: a.emergency_stop.asked() is not None; h.think_ahead = a.think_ahead; h.on_pause = a.prepare; h.assist_with = a.brain.complete_until if config.get("listening", {}).get("assist", True) else None; h.start()
     state = {"hk": 0, "ready": False}
 
     def meter():

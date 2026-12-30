@@ -147,6 +147,7 @@ class Interrupted(Exception):
 
 class Executor:
     GAP = 0.06
+    valid = True  # does the last picture still apply?
     ask_first = True  # ask before deleting, sending, installing. What is forbidden stays forbidden
     MAX_COUNT = 60
     long = False; number_t = 0.0; combo_t = -9.0  # long task; when a number was last typed or a combo box was clicked
@@ -248,6 +249,8 @@ class Executor:
         except Exception as x:
             e.status, e.reason = "error", f"{type(x).__name__}: {x}"
         e.pending = ([current.line] if current and current.kind not in TURN_END else []) + stream.rest()
+        if e.status == "done" and (d := self._still_open(e.done)):
+            e.status, e.reason = "look", f"The window \"{d}\" is still open and wants to know something. Read it in the picture and answer with click_name on the right button, not with enter: No is often preselected there."
         if e.status in ("done", "look") and (self.clicks or self._keys_only(e.done)):
             try:
                 e.without_effect = self._effects() if self.clicks else self._key_effect(e.done)
@@ -256,6 +259,15 @@ class Executor:
             if e.without_effect and e.status == "done":
                 e.status, e.reason = "no_effect", ", ".join(e.without_effect)
         return e
+
+    def _still_open(self, done):
+        """A plan that went through a dialog has ended, but there is still one on the screen ("Replace the file?"): Claude has not seen that one."""
+        n = max((i for i, a in enumerate(done) if a.kind == "wait_window"), default=None)
+        if n is None or not any(a.kind in ("key", "click_name") for a in done[n + 1:]):
+            return None
+        for _ in range(12):  # a dialog needs a moment to appear or to go away
+            self.gate.sleep(0.03); v = win.foreground()
+        return v.title if v and v.dialog and v.pid != os.getpid() and self.expected and v.pid == self.expected.pid else None
 
     def _next_line(self, stream):
         while True:
@@ -305,7 +317,7 @@ class Executor:
             if f and f.title and f.pid != os.getpid():
                 fits = f.process.lower() in safety.BROWSER if is_url else max(fuzz.partial_ratio(name.lower(), f.title.lower()), fuzz.partial_ratio(name.lower(), f.process.lower())) >= 75
                 if fits:
-                    self.expected = f; self.valid = False; self.wait_calm(self.gate, 1.5 if not is_url else 3.0)
+                    self.expected = f; self.valid = False; self._ready(f); self.wait_calm(self.gate, 1.5 if not is_url else 3.0)
                     return
             self.gate.sleep(0.03)
         raise Interrupted("look", f"\"{name}\" did not come to the front.")
@@ -468,7 +480,26 @@ class Executor:
         if not self._media_only(a):
             self.gate.sleep(0.05)
 
+    def _ready(self, f):
+        """Store apps first show only a frame with a splash screen. They can be used once their content is inside."""
+        end = time.perf_counter() + 4
+        while f.class_name == "ApplicationFrameWindow" and not u.FindWindowExW(f.hwnd, None, "Windows.UI.Core.CoreWindow", None) and time.perf_counter() < end:
+            self._check_interrupt(); self.gate.sleep(0.05)
+
     def _type(self, a, *_):
+        f = win.foreground() if self.expected and not self.valid and a.args[0].strip() else None  # a window Claude has not seen yet: does the text arrive there?
+        before = self.a.grabber.picture(f.rect) if f else None
+        self._write(a)
+        end = time.perf_counter() + 1.0
+        while before is not None:
+            v = win.foreground(); after = self.a.grabber.picture(f.rect)
+            if not v or (v.hwnd, v.rect) != (f.hwnd, f.rect) or after.shape != before.shape or (np.abs(after[..., :3].astype(np.int16) - before[..., :3]).max(axis=2) > 24).sum() >= 20:
+                break
+            if time.perf_counter() > end:
+                raise Interrupted("look", "The typed text is not visible in the window, maybe it was not ready yet. Look at what is there and type it again if needed.")
+            self.gate.sleep(0.05)
+
+    def _write(self, a):
         t = a.args[0]
         if self.expected and self.expected.dialog and re.match(r"(?i)(?:%userprofile%|[a-z]:)/[^\n]*$", t):
             t = t.replace("/", "\\")  # the Windows save dialog does not take forward slashes
@@ -600,14 +631,14 @@ class Executor:
         raise Interrupted("look", "unknown")
 
     def _wait_window(self, a, *_):
-        end = time.perf_counter() + 5; self.fresh = None
+        limit = 5 if self.fresh else 2.5; end = time.perf_counter() + limit; self.fresh = None  # a program may take long to start, a dialog does not
         while time.perf_counter() < end:
             self._check_interrupt(); f = win.foreground()
             if f and f.title and fuzz.partial_ratio(a.args[0].lower(), f.title.lower()) >= 85:
-                self.expected = f; self.valid = False
+                self.expected = f; self.valid = False; self._ready(f); self.wait_calm(self.gate, 1.5)  # a fresh window would swallow the first keys
                 return
             self.gate.sleep(0.03)
-        raise Interrupted("look", f"Window \"{a.args[0]}\" did not appear within 5 seconds.")
+        raise Interrupted("look", f"Window \"{a.args[0]}\" did not appear. Do not try the same way again: look at what is open now and take another one (menu, other shortcut).")
 
     def _wait(self, a, *_):
         self.gate.sleep(min(a.args[0], 20))

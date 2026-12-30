@@ -17,7 +17,7 @@ From the activity log of one PC over two days, 197 requests, including test sess
 
 Cached tokens are parts Claude has already read, such as the instructions. They weigh much less than new ones.
 
-About a quarter of the requests (54 of 197) turned out to be talk that was not meant for the PC. Those cost tokens too, so **mute the microphone during conversations**.
+About a quarter of the requests (54 of 197) turned out to be talk that was not meant for the PC. ClawMotion now drops clear small talk on your PC, before anything is sent. It is careful: a single word it doesn't know as everyday talk is enough to ask Claude. So some talk still costs tokens, and it's best to **mute the microphone during conversations**. The numbers above were measured before this change.
 
 ## What a request can cost
 
@@ -39,6 +39,8 @@ Usage counts toward the limits of your Claude plan, together with your other use
 
 - It uses the small, fast Claude Haiku first. Claude Sonnet takes over for precise aiming, programming and creative work. Claude Opus only steps in when the others are stuck.
 - Simple commands never leave your PC.
+- Clear small talk is dropped on your PC.
+- It plans several steps at once, also across dialogs, so it needs fewer looks at the screen.
 - Pictures are sent only when needed, and an unchanged picture isn't sent twice.
 - After your last request it waits quietly. Silence costs nothing.
 

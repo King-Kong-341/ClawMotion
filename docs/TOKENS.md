@@ -44,8 +44,6 @@ Usage counts toward the limits of your Claude plan, together with your other use
 - Pictures are sent only when needed, and an unchanged picture isn't sent twice.
 - After your last request it waits quietly. Silence costs nothing.
 
-## See and lower your own use
+## Lower your own use
 
-The number on the bar counts from zero each time you open the app. Point at it to see the last request, reused tokens and what starting up cost.
-
-To use less: mute it when you don't need it, set `always_on = false` so it only reacts to "Computer", or set `assist = false`. See [Settings](SETTINGS.md).
+To use less: mute it when you don't need it, set `always_on = false` so it only reacts to "Computer", or set `assist = false`. See [Settings](SETTINGS.md). The local log notes the tokens of every request, see [Privacy and safety](PRIVACY.md).

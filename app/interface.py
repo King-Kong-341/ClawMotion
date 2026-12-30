@@ -52,13 +52,12 @@ class Bar(Card):
     def __init__(self):
         super().__init__(kind=IN_TASKBAR); self.setWindowTitle("ClawMotion"); self.setWindowIcon(QIcon(str(BUNDLED / "app.ico"))); v = QVBoxLayout(self.k); v.setContentsMargins(12, 4, 6, 4); v.setSpacing(4); h = QHBoxLayout(); h.setSpacing(7); v.addLayout(h)
         self.dot = QLabel("●"); self.status_ = QLabel("starting"); self.text = QLabel(""); self.text.setStyleSheet("color:#b8b2a7;font-size:12px"); self.entry_field = QLineEdit(placeholderText="Type instead of talking, then Enter"); self.entry_field.setFixedWidth(260); self.entry_field.hide()
-        self.token_label = QLabel(""); self.token_label.setStyleSheet("color:#d97757;font-size:11px"); self.token_label.hide()
         self.close_button = QPushButton("✕"); self.close_button.setCursor(Qt.PointingHandCursor); self.close_button.setToolTip("Quit ClawMotion"); self.close_button.setFocusPolicy(Qt.NoFocus); self.close_button.setStyleSheet("QPushButton:hover{color:#ff5d5d}"); self.close_button.clicked.connect(self.quit_app)
         self.stop_button = QPushButton("■"); self.stop_button.setToolTip("Stop right now, the app stays open"); self.stop_button.setStyleSheet("QPushButton{color:#ff5d5d}QPushButton:hover{color:#fff}"); self.stop_button.clicked.connect(self.stop); self.stop_button.hide()
         self.muted = False; self.z = "starting"; self.mic_button = QPushButton(); self.mic_button.clicked.connect(self.mic_toggle); self.mic_button.setIconSize(QSize(18, 18)); self.set_muted(False)
         for w in (self.stop_button, self.mic_button):
             w.setCursor(Qt.PointingHandCursor); w.setFocusPolicy(Qt.NoFocus)
-        for w in (self.dot, self.status_, self.text, self.token_label, self.stop_button, self.mic_button, self.close_button):
+        for w in (self.dot, self.status_, self.text, self.stop_button, self.mic_button, self.close_button):
             h.addWidget(w)
         h.setStretchFactor(self.text, 1)
         u = QHBoxLayout(); u.setSpacing(6); v.addLayout(u); u.addWidget(self.entry_field); self.entry_field.returnPressed.connect(self._submit); self.k.setToolTip("Click: type instead of talking. Drag: move the bar")
@@ -109,11 +108,6 @@ class Bar(Card):
     def sequence(self, lines_):
         if lines_:
             self.sentence(lines_[0])
-
-    def tokens(self, v):
-        """Usage since opening, always visible. Details are in the tooltip."""
-        z = lambda n: f"{n:,}"
-        self.token_label.setText(f"{z(v['since'])} tokens"); self.token_label.setToolTip(f"Since opening: {z(v['since'])} tokens\nSince the last task: {z(v['task'])}\nReused (counts much less): {z(v['cache'])}\nFor starting: {z(v['start'])}"); self.token_label.show(); self.place()
 
     def place(self):
         self.k.layout().activate(); self.layout().activate(); self.adjustSize()
@@ -366,7 +360,6 @@ class UserInterface(QObject):
         elif kind == "text": l.sentence(d)
         elif kind == "live": l.sentence(d, Qt.ElideLeft)  # the newest words count
         elif kind == "sequence": l.sequence(d)
-        elif kind == "tokens": l.tokens(d)
         elif kind == "note": self.note.show_text(d); self._share_time()
         elif kind == "hint": l.sentence(d) if l.isVisible() else self.note.show_text(d, seconds=5)
         elif kind == "note_stay": self.note.show_text(d, seconds=60)

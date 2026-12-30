@@ -43,7 +43,6 @@ Before it deletes, sends or installs something, it asks. Answer "Yes" or "No", o
 - **Drag it** to move it. It remembers the place.
 - **Microphone** closes the microphone completely. `Ctrl+Alt+Space` turns listening on and off.
 - **✕** quits ClawMotion.
-- **Tokens** count from zero each time you open the app. Point at the number for details.
 
 ![The bar with its text field](images/typing.png)
 

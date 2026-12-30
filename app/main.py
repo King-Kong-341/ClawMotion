@@ -211,7 +211,7 @@ class Agent:
         self.emergency_stop.stop(); self.brain.cancel(); self.ui("text", "Stopped")
 
     def _process(self, text, watch, way):
-        self.note_count = 0; f = self.emergency_stop.f; result = None; self.answer_to = self._open_question(); self.open_question = None; usage_log.new_task()
+        self.note_count = 0; f = self.emergency_stop.f; result = None; self.answer_to = self._open_question(); self.open_question = None
         if self.answer_to:
             self.ui("note_gone")
         try:
@@ -733,7 +733,7 @@ def main():
         if a.emergency_stop.f[STOP] and a.running.is_set():
             a.brain.cancel()
         if not state["ready"] and h.ready.is_set() and (a.brain.ready.is_set() or a.brain.error):
-            state["ready"] = True; ui.notify("state", "ready"); usage_log.reset_counter(); usage_log.listener = lambda v: ui.notify("tokens", v); ui.notify("tokens", usage_log.usage()); ui.notify("text", f"Claude: {a.brain.error}" if a.brain.error else f"{key} or \"Computer\""); ui.notify("note" if a.brain.error else "hint", f"Claude is not reachable: {a.brain.error}" if a.brain.error else "I'm listening" if h.always_on else "Say \"Computer\" and then what I should do")
+            state["ready"] = True; ui.notify("state", "ready"); ui.notify("text", f"Claude: {a.brain.error}" if a.brain.error else f"{key} or \"Computer\""); ui.notify("note" if a.brain.error else "hint", f"Claude is not reachable: {a.brain.error}" if a.brain.error else "I'm listening" if h.always_on else "Say \"Computer\" and then what I should do")
             if h.always_on:
                 h.open_session()
     t = QTimer(); t.timeout.connect(meter); t.start(40)

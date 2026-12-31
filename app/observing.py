@@ -18,7 +18,7 @@ def ago(s):
 
 class Observer:
     def __init__(self, eyes, working=lambda: False, clicked_at=lambda position: None):
-        self.clicked_at = clicked_at; self.a = eyes; self.working = working; self.film = deque(maxlen=PICTURES); self.log = deque(maxlen=80); self.mutex = threading.Lock(); self.window = {}; self.front = None; self.counter = 0; self.pause = False; self.end = False
+        self.clicked_at = clicked_at; self.a = eyes; self.working = working; self.film = deque(maxlen=PICTURES); self.log = deque(maxlen=80); self.mutex = threading.Lock(); self.window = {}; self.front = None; self.counter = 0; self.pause = False; self.end = False; self.lesson = None
 
     # ----- collecting -----
     def _name(self, f):
@@ -41,7 +41,7 @@ class Observer:
         self.counter += 1
 
     def run_loop(self):
-        """Own thread: which windows come, go and are in front, and what the user clicks. What is typed is never read."""
+        """Own thread: which windows come, go and are in front, and what the user clicks. What is typed is never kept. Shortcuts are only noticed during a lesson (teaching.py)."""
         down = False; upcoming = 0.0
         while not self.end:
             time.sleep(0.02)
@@ -52,6 +52,8 @@ class Observer:
                 if d and not down and not self.working():
                     self.clicked_at(win.mouse_position()); self._click()
                 down = d
+                if self.lesson:
+                    self.lesson.keys(win.foreground())
                 if time.monotonic() >= upcoming:
                     upcoming = time.monotonic() + 0.3; self._window()
             except Exception as x:
@@ -59,11 +61,16 @@ class Observer:
 
     def _click(self):
         x, y = win.mouse_position(); e = self.a.inspector.at(x, y); f = win.foreground()
+        if self.lesson:
+            import teaching
+            self.lesson.click(e, bool(e) and e.type_ == 50007 and self.a.inspector.is_menu_entry(x, y), f, teaching.place(x, y))
         if f and not safety.is_private_app(f, self.a.cfg) and e and e.name and not e.password and len(e.name) < 80:
             self.record(f'Click on "{e.name[:60]}" in {f.title[:50]}')
 
     def _window(self):
         now = {f.hwnd: self._name(f) for f in win.window_list() if f.title}; old, self.window = self.window, now; v = win.foreground()
+        if self.lesson and v:
+            self.lesson.in_front(v)
         if old:
             for h in now.keys() - old.keys():
                 self.record("New window: " + now[h])

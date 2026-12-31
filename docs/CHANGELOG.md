@@ -17,5 +17,6 @@ First public release.
 - Plans several steps at once, for example typing a text and saving it
 - Drops clear small talk on your PC, without using tokens
 - Checks that typed text really arrives in a window that has just opened
-- Learns simple ways of operating your programs from tasks that worked
+- Learns simple ways of operating your programs from tasks that worked, and replaces a way that no longer works
+- You can show it a way yourself: "Watch, I'll show you how to ..."
 - English only

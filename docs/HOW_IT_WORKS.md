@@ -53,6 +53,7 @@ It runs as a separate process. Pressing **Esc twice** stops all input even if th
 | [`app/safety.py`](../app/safety.py), [`app/safety_words.toml`](../app/safety_words.toml) | What is blocked and what needs your yes |
 | [`app/emergency_stop.py`](../app/emergency_stop.py) | Emergency stop |
 | [`app/learning.py`](../app/learning.py) | Remembers simple ways that worked, in the folder `app/learned` |
+| [`app/teaching.py`](../app/teaching.py) | Turns something you show it into such a way |
 | [`app/interface.py`](../app/interface.py) | The bar, notes and markers |
 | [`app/profiles`](../app/profiles) | Shortcuts and hints for common programs |
 | [`installer/Setup.cs`](../installer/Setup.cs) | The setup program |

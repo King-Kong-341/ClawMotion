@@ -353,6 +353,13 @@ def window_from(hwnd):
     return Window(hwnd, b.value, pid.value, process_name(pid.value), c.value, rect_of(hwnd))
 
 
+u.WindowFromPoint.argtypes = [w.POINT]; u.WindowFromPoint.restype = ctypes.c_void_p; u.GetAncestor.argtypes = [ctypes.c_void_p, w.UINT]; u.GetAncestor.restype = ctypes.c_void_p
+
+
+def window_at(x, y):
+    h = u.WindowFromPoint(w.POINT(x, y)); h = h and u.GetAncestor(h, 2); return window_from(h) if h else None
+
+
 def foreground():
     return window_from(u.GetForegroundWindow())
 

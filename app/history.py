@@ -4,7 +4,7 @@ from collections import deque
 import usage_log
 
 MAX_COUNT = 60
-HARMLESS = {"wait", "wait_calm", "wait_window", "note", "scroll", "look", "frame", "arrow", "circle", "label", "timer", "watch", "stop_watching", "long_task", "style", "follow"}  # there is nothing to take back about these
+HARMLESS = {"wait", "wait_calm", "wait_window", "note", "scroll", "look", "frame", "arrow", "circle", "label", "timer", "watch", "stop_watching", "long_task", "style", "follow", "teach"}  # there is nothing to take back about these
 SECRET = re.compile(r"\b(?:passw\w*|passcode|pin|pincode|credit ?card\w*|card number|iban)\b", re.I)
 OPPOSITE_KEY = {"volume_up": "volume_down", "volume_down": "volume_up", "mute": "mute", "play_pause": "play_pause"}
 

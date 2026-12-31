@@ -32,7 +32,9 @@ All of it is in `%LOCALAPPDATA%\Programs\ClawMotion\app`:
 - `logs\history.json`: your last 60 requests and what was done. Typed text is not stored, only its length. You can delete it: right-click the icon next to the clock, **Clear history**.
 - `logs\heard.json`: up to 40 corrected mishearings.
 - `profiles\wishes.txt`: your remembered wishes.
-- `learned\<program>.txt`: simple ways of operating a program that worked, for example `save under another name = key f12; (enter text); key enter`. The folder starts empty. What you typed is not stored there, and nothing is learned from chat programs and private programs. File names and personal words are filtered out, but no filter is perfect. You can read, change or delete the files at any time.
+- `learned\<program>.txt`: simple ways of operating a program that worked, for example `save under another name = key f12; (enter text); key enter`. The folder starts empty. What you typed is not stored there, and nothing is learned from chat programs and private programs. File names and personal words are filtered out, but no filter is perfect. The folder never gets bigger than 0.5 GB. You can read, change or delete the files at any time.
+
+**When you show it something** ("Watch, I'll show you how to ..."), ClawMotion notices the buttons you click and the shortcuts you press until you say "done", at most five minutes. To tell shortcuts from typing it has to notice key presses during that time. Typed text is not kept, only that something was typed. A single letter pressed on its own outside a text field counts as a shortcut and is kept. Outside a lesson no key presses are noted.
 
 Pictures are kept in memory only, never on disk. For questions like "What did I just do?" it keeps up to 60 small pictures of the last five minutes, also only in memory.
 

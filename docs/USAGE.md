@@ -56,7 +56,17 @@ ClawMotion remembers simple ways of operating your programs. If it needed a deto
 - **Only things that stay the same:** opening, closing, switching, saving, exporting, settings.
 - **Not your work:** building, drawing, writing or searching for something is not remembered. Neither is the text you type.
 - **Say "No, that's wrong" or "Undo that"** right afterwards, and it forgets the way again.
+- **It repairs itself.** If a remembered way no longer works, it looks for a new one in the same task and replaces the note. If it finds none, the note goes away.
+- **It stays small.** Normally a few kilobytes, and never more than 0.5 GB.
 - **Look at it or delete it:** right-click the icon next to the clock, **Open what I learned**. Delete a line and it is forgotten.
+
+### Show it yourself
+
+1. Say *"Watch, I'll show you how to export as PDF."*
+2. Do it once, step by step.
+3. Say *"Done."*
+
+ClawMotion remembers the buttons, menu entries, shortcuts and opened programs you used. It does not keep what you type, only that you typed something. It learns nothing from chats and private programs. Say "Forget it" to cancel. After five minutes it stops by itself.
 
 For each new note it asks Claude one small question in the background. To turn learning off, set `enabled = false` under `[learning]` in the settings.
 

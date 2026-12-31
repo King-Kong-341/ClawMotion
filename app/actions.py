@@ -23,7 +23,7 @@ class Action:
     def short(self):
         if self.kind == "type":
             return f"type ({len(self.args[0])} characters)"
-        n = {"click": "Click", "click_name": "Click", "double_click": "Double-click", "right_click": "Right-click", "drag": "Drag:", "open": "Open:", "window": "Window", "new_folder": "New folder:", "move": "Move:", "key": "Key", "wait_calm": "wait briefly", "wait": "wait:", "revert": "Undo: task", "timer": "Remind in minutes:", "watch": "Waiting for:", "stop_watching": "stop waiting", "long_task": "longer task", "follow": "Watching",  "style": "Setting:", "wait_window": "Waiting for", "note": "Note:", "frame": "Mark:", "arrow": "Arrow:", "circle": "Circle:", "label": "Text:", "ask": "Question:"}.get(self.kind, self.kind)
+        n = {"click": "Click", "click_name": "Click", "double_click": "Double-click", "right_click": "Right-click", "drag": "Drag:", "open": "Open:", "window": "Window", "new_folder": "New folder:", "move": "Move:", "key": "Key", "wait_calm": "wait briefly", "wait": "wait:", "revert": "Undo: task", "timer": "Remind in minutes:", "watch": "Waiting for:", "stop_watching": "stop waiting", "long_task": "longer task", "follow": "Watching", "teach": "Learning",  "style": "Setting:", "wait_window": "Waiting for", "note": "Note:", "frame": "Mark:", "arrow": "Arrow:", "circle": "Circle:", "label": "Text:", "ask": "Question:"}.get(self.kind, self.kind)
         return f"{n} {self.what}" if self.what else " ".join([n, *(str(x) for x in self.args if x is not None)])[:120]
 
 
@@ -31,7 +31,7 @@ Z, T = r"(-?\d{1,5})", r'"((?:[^"\\]|\\.)*)"'
 PATTERNS = {
     "click": rf"{Z} {Z} {T}", "double_click": rf"{Z} {Z} {T}", "right_click": rf"{Z} {Z} {T}", "drag": rf"{Z} {Z} {Z} {Z} {T}",
     "click_name": T, "scroll": r"(up|down|left|right) (\d{1,2})", "key": r"(\S+)", "type": T, "open": T,
-    "window": rf"{T} (front|left|right|maximize|minimize|close)", "new_folder": T, "move": rf"{T} {T}", "wait_window": T, "wait_calm": "", "wait": r"(\d{1,2})", "revert": r"(\d{1,6})(?:-(\d{1,6}))?", "history": "", "timer": rf"(\d{{1,4}}(?:[.,]\d+)?|\d{{1,2}}:\d\d) {T}(?: {T})?", "watch": rf"{T}(?: {T})?", "stop_watching": "", "long_task": "", "replay": r"(\d{1,3})?", "follow": rf"(?:{T})?", "heard": rf"{T} {T}", "style": r"(color|text_color|speed) (\w+)",
+    "window": rf"{T} (front|left|right|maximize|minimize|close)", "new_folder": T, "move": rf"{T} {T}", "wait_window": T, "wait_calm": "", "wait": r"(\d{1,2})", "revert": r"(\d{1,6})(?:-(\d{1,6}))?", "history": "", "timer": rf"(\d{{1,4}}(?:[.,]\d+)?|\d{{1,2}}:\d\d) {T}(?: {T})?", "watch": rf"{T}(?: {T})?", "stop_watching": "", "long_task": "", "replay": r"(\d{1,3})?", "teach": rf"(?:{T})?", "follow": rf"(?:{T})?", "heard": rf"{T} {T}", "style": r"(color|text_color|speed) (\w+)",
     "look": rf"(?:{Z} {Z} {Z} {Z}|all)?", "note": T, "frame": rf"{Z} {Z} {Z} {Z} {T}", "arrow": rf"{Z} {Z} {Z} {Z} {T}", "circle": rf"{Z} {Z} {Z} {Z} {T}", "label": rf"{Z} {Z} {T}", "ask": T, "ignore": "", "hard": "", "done": "",
     "song": rf"{T} (\d{{2,3}}) (\d{{1,2}})/(\d{{1,2}})", "edit_song": rf"{T} (\d{{2,3}})", "track": rf"{T} (\w+) (\d{{1,3}})", "section": rf"{T} (\d{{1,2}})", "notes": rf"{T} (\d{{1,3}})(?:-(\d{{1,3}}))? (.+)", "arrangement": r"(\"[^\"]+\"(?:[ ,]+\"[^\"]+\")*)",
 }
@@ -67,7 +67,7 @@ def parse_line(line):
     m = PATTERNS[kind].fullmatch(rest.strip())
     if not m:
         raise LineError(f"wrong values: {z[:80]}")
-    a = [None if g is None else int(g) if re.fullmatch(r"-?\d+", g) and kind not in ("type", "note", "ask", "open", "key", "window", "click_name", "wait_window", "new_folder", "move", "arrangement", "watch", "follow", "heard") and not (kind == "timer" and i) and not (kind in SONG_LINES and i in ((0, 3) if kind == "notes" else (0,))) else _unescape(kind, g) for i, g in enumerate(m.groups())]
+    a = [None if g is None else int(g) if re.fullmatch(r"-?\d+", g) and kind not in ("type", "note", "ask", "open", "key", "window", "click_name", "wait_window", "new_folder", "move", "arrangement", "watch", "follow", "teach", "heard") and not (kind == "timer" and i) and not (kind in SONG_LINES and i in ((0, 3) if kind == "notes" else (0,))) else _unescape(kind, g) for i, g in enumerate(m.groups())]
     what = a.pop() if kind in WITH_TARGET else ""
     if kind == "key":
         a[0] = re.sub(r"(?i)\b(?:windows|meta|super|cmd)\b", "win", re.sub(r"(?i)\bcontrol\b", "ctrl", a[0]))  # unify before the safety check
@@ -329,7 +329,7 @@ class Executor:
 
     def _do(self, a):
         kind = a.kind
-        if self.fresh and kind not in ("open", "wait_window", "window", "new_folder", "move", "note", "revert", "timer", "watch", "stop_watching", "long_task", "style", "follow"):
+        if self.fresh and kind not in ("open", "wait_window", "window", "new_folder", "move", "note", "revert", "timer", "watch", "stop_watching", "long_task", "style", "follow", "teach"):
             self._wait_new_window()
         f = None; names = read_names = (); focus = None; target = None; points = []
         if kind in ("click", "double_click", "right_click", "drag"):
@@ -567,6 +567,9 @@ class Executor:
 
     def _watch(self, a, *_):
         self.notify("watch", a.args)
+
+    def _teach(self, a, *_):
+        self.notify("teach", a.args[0] or "")
 
     def _follow(self, a, *_):
         self.notify("follow", a.args[0] or "")

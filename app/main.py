@@ -13,6 +13,7 @@ from learning import Notebook
 from listening import ADDRESSED, READINGS, LEADING, _core, for_the_pc, clear_command, sounds_like_chat, set_names, only_chatter
 from actions import NOT_A_PROGRAM
 from emergency_stop import EmergencyStop
+from teaching import CANCELLED, FINISHED, TEACHING, Lesson, MAX_SECONDS as LESSON_SECONDS
 from audio import sound_playing
 from history import History
 from observing import Observer
@@ -36,6 +37,7 @@ class Agent:
     """One task after the other. ui(kind, data) shows what is happening."""
 
     packed = None  # the last picture, already packed, only in memory
+    lesson = what_for = None  # is the user showing something right now? Afterwards maybe still: what is it for?
     ways = None; rounds = 0  # notebook with ways it learned by itself, rounds of the last task
     following = None; learned = {}; observer = Observer(None)
     done_t = -999.0  # when something was really done last
@@ -123,6 +125,10 @@ class Agent:
             self.watches = [*self.watches, {"what": d[0], "then": d[1] or "", "t": time.monotonic(), "last": 0.0}][-5:]; self.watch_news = True; self.ui("note", f"I'm watching for: {d[0]}"); self.note_count += 1
         elif kind == "style":
             self.change_setting(*d)
+        elif kind == "follow" and (m := TEACHING.search(self.executor.sentence or "")):
+            self._on_event("teach", m["what"] or m["what2"] or "")  # the user does not want company, but to teach something
+        elif kind == "teach":
+            self.what_for = None; self.lesson = self.observer.lesson = Lesson(d, self.eyes.active(), self.cfg, self.starter, self.eyes.inspector); self.ui("note", "Show me. Say done when you are done."); self.note_count += 1
         elif kind == "follow":
             self.following = {"purpose": d, "t": time.time(), "state": self.observer.counter, "look": time.monotonic(), "looks": 0}; self.ui("note", "I'm watching." + (f" ({d})" if d else "")); self.note_count += 1
         elif kind == "heard":
@@ -179,7 +185,7 @@ class Agent:
         """A clear, harmless rule? Then run it right away."""
         if self._handle_answer(text, end_t, finished=False):
             return True
-        if self.running.is_set():
+        if self.running.is_set() or self._teaching():
             return False
         w = router.rule(text, *self._situation(), self.starter)
         if w and w.immediate:
@@ -198,6 +204,8 @@ class Agent:
                 self.ui("note", "I only understand English."); return
         if way is None and self._handle_answer(text, end_t):
             return
+        if way is None and self._teaching() and not self.running.is_set():
+            self._lesson_heard(text); return
         if way is None and end_t is not None and self._chatter(text):
             usage_log.write("chatter", words=len(text.split())); self.ui("text", "I'm listening"); return
         with self.lock:
@@ -210,7 +218,28 @@ class Agent:
             self.running.set()
         threading.Thread(target=self._process, args=(text, usage_log.Stopwatch(end_t), way), daemon=True, name="Executing").start()
 
+    # ----- Lessons: the user shows a way, the notebook remembers it. What is said meanwhile does not go to Claude -----
+    def _teaching(self):
+        return self.lesson or self.what_for and time.monotonic() - self.what_for[1] < 45
+
+    def _lesson_heard(self, text):
+        v = self.lesson
+        if CANCELLED.search(text):
+            self.lesson = self.observer.lesson = self.what_for = None; self.ui("note", "Okay, I won't remember anything."); return
+        if not v:
+            v, self.what_for = self.what_for[0], None; self.ui("note", self.ways.taught(text, v.result(), v.window)); return
+        if not FINISHED.search(text) or len(text.split()) > 8:
+            self.ui("text", "I'm watching"); return  # the user is explaining along the way
+        time.sleep(0.4); self.lesson = self.observer.lesson = None  # the last window may just be appearing
+        if v.private:
+            self.ui("note", "I don't learn anything from chats and private programs.")
+        elif not v.what_for and v.result():
+            self.what_for = (v, time.monotonic()); self.ui("note", "What is this for? Say it in a few words.")
+        else:
+            self.ui("note", self.ways.taught(v.what_for, v.result(), v.window))
+
     def stop(self):
+        self.lesson = self.observer.lesson = self.what_for = None
         self.emergency_stop.stop(); self.brain.cancel(); self.ui("text", "Stopped")
 
     def _process(self, text, watch, way):
@@ -229,14 +258,16 @@ class Agent:
                 header = self.executor.last_song[0]; way = router.Route("rule", [f'edit_song {header[5:header.rindex(chr(34)) + 1]} {fresh}', self.executor.last_song[-1]])
             if way and way.kind == "intern":
                 self._internal(way.data, window); return
-            result = self._claude(text, window, controls, watch) if not way else self._run_rule(way, window, controls, watch)
+            result = self._claude(text, window, controls, watch) if not way else self._run_rule(way, window, controls, watch); done = result.done
+            if self.ways and not way and not self.executor.long and not f[STOP] and self.ways.try_again(window, text, done, result.status):
+                self.ui("text", "The way I remembered no longer works. I'm looking for a new one."); before = done; window, controls = self._situation(); result = self._claude(text, window, controls, watch); done = result.done; result.done = [*before, *done]  # exactly once, without the old way
             self.last_window = result; self._report(result, bool(way))
             if result.status == "ignore":
                 self.ui("text", "I didn't get that. Please say it again." if self._unsure_heard(text) else "I'm listening" if self.hearing else "")
             else:
                 self.history.add(". Then: ".join([text, *([] if way else self.taken_along)]), result.done, "" if not window or safety.is_private_app(window, self.cfg) else window.title, self._ending(result))
             if self.ways and not way and not (window and safety.is_private_app(window, self.cfg)) and not self.answer_to and not self.taken_along and not self.executor.long:
-                self.ways.note_down(text, result.done, self.rounds, result.status, window)
+                self.ways.note_down(text, done, self.rounds, result.status, window)
             usage_log.write("task", way="rule" if way else "claude", status=result.status, actions=[a.kind for a in result.done], times=watch.p, reason=result.reason[:200], **({"heard": text[:200]} if os.environ.get("AGENT_TEST") else {}))
         except win.Stopped:
             pass
@@ -380,6 +411,8 @@ class Agent:
                 task = f"{text}\nCORRECTION BY THE USER (goes before the original task): {self.newly_said}"; self.newly_said = ""; self.executor.correction = None; picture = True; end = time.monotonic() + MAX_SECONDS; self.ui("state", "thinking")
             else:
                 break
+            if self.ways and not (window and safety.is_private_app(window, self.cfg)) and (old := self.ways.failed_ways(window, task, e)):
+                hint += f" The remembered way for {', '.join(old)} is no longer right. Don't use it again, look for the right one in the picture and finish the task."
         else:
             e.status = "limit"; e.reason = f"I've continued {LONG_ROUNDS} times. Say continue if I should go on."
         self.latest = (kind, time.monotonic()); e.done = done; self.done_t = time.monotonic() if done else self.done_t; watch.lap("done")
@@ -430,7 +463,7 @@ class Agent:
     def think_ahead(self, text, valid=lambda: True):
         """valid: is the sentence still right, or is the user already talking on? Then nothing is sent."""
         core = self._core_key(text)
-        if self.running.is_set() or self.executor.fresh and time.perf_counter() - self.executor.fresh_t < 2.5 or len(core.split()) < (1 if self._open_question() else 2) or not core or sounds_like_chat(text) or any(v["core"] == core for v in self.ahead) or time.monotonic() - self.ahead_t < 0.5:
+        if self._teaching() or self.running.is_set() or self.executor.fresh and time.perf_counter() - self.executor.fresh_t < 2.5 or len(core.split()) < (1 if self._open_question() else 2) or not core or sounds_like_chat(text) or any(v["core"] == core for v in self.ahead) or time.monotonic() - self.ahead_t < 0.5:
             return
         self.ahead_t = time.monotonic(); threading.Thread(target=self._start_ahead, args=(text, core, valid), daemon=True, name="Thinking ahead").start()
 
@@ -614,6 +647,8 @@ class Agent:
             time.sleep(0.5)
             try:
                 self._check_timers(); self._check_watches(); self._follow_along()
+                if self.lesson and time.monotonic() - self.lesson.t > LESSON_SECONDS:
+                    self.lesson = self.observer.lesson = None; self.ui("note", "I stopped watching and didn't remember anything.")
             except Exception as x:
                 usage_log.write("error", where="Keeping watch", text=repr(x)); time.sleep(5)
 

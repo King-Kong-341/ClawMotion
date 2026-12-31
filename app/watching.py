@@ -189,6 +189,17 @@ class Inspector:
     def at(self, x, y, deadline=0.2):
         return self.small.call(lambda z: _control(z[0].ElementFromPointBuildCache(z[2].tagPOINT(x, y), z[1])), deadline)
 
+    def is_menu_entry(self, x, y, deadline=0.2):
+        """Modern Windows programs report the entries of their side menu as list items. Their inner name tells them apart from files and chats."""
+        def perform(z):
+            e = z[0].ElementFromPoint(z[2].tagPOINT(x, y)); walker = z[0].ControlViewWalker
+            for _ in range(4):
+                if not e or e.CurrentControlType == 50007:
+                    break
+                e = walker.GetParentElement(e)
+            return bool(e) and "NavigationViewItem" in (e.CurrentClassName or "")
+        return bool(self.small.call(perform, deadline))
+
     def focus(self, deadline=0.5):
         k = self.small.call(lambda z: _control(z[0].GetFocusedElementBuildCache(z[1])), deadline)
         return k or Control("", 0, (0, 0, 0, 0), False, True)

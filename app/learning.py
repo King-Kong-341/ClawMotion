@@ -73,6 +73,8 @@ class Notebook:
 
     @staticmethod
     def name(window):
+        if window and window.process.lower() == "applicationframehost.exe" and _clean(t := window.title.rsplit(" - ", 1)[-1].strip("\u200e\u200f "), 30):
+            return re.sub(r"\W", "_", t.lower())  # many store apps share this process, the window title ends with their name
         return re.sub(r"\W", "_", window.process.lower().removesuffix(".exe")) if window and window.process else GENERAL
 
     def all(self, name):

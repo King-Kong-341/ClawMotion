@@ -358,6 +358,8 @@ class Executor:
             a.target = (kn.name, kn.type_)
         elif points and kind == "click" and (el := self.a.element):
             a.target = (el.name, el.type_)  # what really was there, not what Claude calls it
+        if getattr(a, "target", ("", 0))[1] == 50007 and self.a.inspector.is_menu_entry(*points[0]):
+            a.target = (a.target[0], 50011)  # a fixed menu entry, not the content of a list
         if level == safety.CONFIRM and safety.already_said(self.sentence, reason):
             level = safety.FREE
         if level == safety.FORBIDDEN:

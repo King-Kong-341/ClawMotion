@@ -9,6 +9,7 @@ import actions, brain, usage_log, paths, router, safety, connection
 from prompts import PROMPT_MUSIC
 from actions import Action, Executor, LineStream, Starter
 from watching import Eyes, Watcher, Context, pack_picture
+from learning import Notebook
 from listening import ADDRESSED, READINGS, LEADING, _core, for_the_pc, clear_command, sounds_like_chat, set_names, only_chatter
 from actions import NOT_A_PROGRAM
 from emergency_stop import EmergencyStop
@@ -35,6 +36,7 @@ class Agent:
     """One task after the other. ui(kind, data) shows what is happening."""
 
     packed = None  # the last picture, already packed, only in memory
+    ways = None; rounds = 0  # notebook with ways it learned by itself, rounds of the last task
     following = None; learned = {}; observer = Observer(None)
     done_t = -999.0  # when something was really done last
     watches = timers = (); waiting = (); taken_along = ()  # said during the work and already taken care of
@@ -43,6 +45,7 @@ class Agent:
         self.cfg, self.ui = cfg, ui; self.always_on = bool(cfg.get("listening", {}).get("always_on", True)); self.emergency_stop = emergency_stop or EmergencyStop(short=cfg.get("display", {}).get("shortcut", "ctrl+alt+space")); self.eyes = Eyes(cfg); self.starter = Starter(cfg); self.watcher = Watcher(self.eyes, self._on_event); self.brain = brain.Brain(self._on_event)
         self.executor = Executor(self.emergency_stop, self.eyes, self.starter, self._on_event, self.watcher.wait_calm, cfg.get("acting", {}).get("click_gap"))
         self.observer = Observer(self.eyes, lambda: self.running.is_set(), lambda position: self.ui("user_clicked", position)); self.watcher.film = self.observer.picture; self.following = None; self.learned = self._load_learned()
+        self.ways = Notebook(self.brain.take_note, bool(cfg.get("learning", {}).get("enabled", True)))
         self.executor.ask_first = bool(cfg.get("acting", {}).get("ask_first", True))
         self.normal = self.executor.GAP; self.tempo(cfg.get("acting", {}).get("speed", "normal"))
         self.history = self.executor.history = History().load(); self.running = threading.Event(); self.lock = threading.Lock(); self.ahead = []; self.ahead_lock = threading.Lock(); self.ahead_t = 0.0; self.latest = ("haiku", -999.0); self.open_question = self.answer_to = None; self.pointer = None; self.waiting = []; self.newly_said = ""; self.watches = []; self.timers = []; self.watch_news = False; self.watch_look_t = 0.0; self.auto_today = [usage_log.today(), 0]; self.help_t = 0.0; self.hearing = False; self.last_window = None
@@ -214,6 +217,7 @@ class Agent:
         self.note_count = 0; f = self.emergency_stop.f; result = None; self.answer_to = self._open_question(); self.open_question = None
         if self.answer_to:
             self.ui("note_gone")
+        self.ways and self.ways.new_request(text)
         try:
             self.emergency_stop.release(); self.executor.correction = None; self.executor.sentence = text; self.executor.only_in = ""; f[WORKING] = 1; self.watcher.fast = True; self.ui("text", text)
             if not self.emergency_stop.alive():
@@ -231,6 +235,8 @@ class Agent:
                 self.ui("text", "I didn't get that. Please say it again." if self._unsure_heard(text) else "I'm listening" if self.hearing else "")
             else:
                 self.history.add(". Then: ".join([text, *([] if way else self.taken_along)]), result.done, "" if not window or safety.is_private_app(window, self.cfg) else window.title, self._ending(result))
+            if self.ways and not way and not (window and safety.is_private_app(window, self.cfg)) and not self.answer_to and not self.taken_along and not self.executor.long:
+                self.ways.note_down(text, result.done, self.rounds, result.status, window)
             usage_log.write("task", way="rule" if way else "claude", status=result.status, actions=[a.kind for a in result.done], times=watch.p, reason=result.reason[:200], **({"heard": text[:200]} if os.environ.get("AGENT_TEST") else {}))
         except win.Stopped:
             pass
@@ -302,7 +308,7 @@ class Agent:
             kind, picture = "sonnet", False; end += 240; self.executor.song = None; self.ui("hint", "I'm writing your piece. This takes about a minute.")
         film = None; self.executor.long = False; self.taken_along = []; more = 0; undo = stepped_down = False; base = None; state = None; stuck = 0; begin = time.monotonic()
         for round_nr in range(LONG_ROUNDS + 1):
-            long = self.executor.long
+            long = self.executor.long; self.rounds = round_nr + 1
             if round_nr and not music and e.status != "correction" and (fresh := self._said_meanwhile(window)):
                 task += "\nSAID IN THE MEANTIME (belongs to it or comes afterwards. If it is only chatter, leave it out): " + ". Then: ".join(fresh)
                 kind = router.model(". ".join(fresh), window, k.controls if k else None, apps)[0] if kind == "haiku" else kind; base = kind; self.taken_along += fresh; more = min(more + 2, 6); end = max(end, time.monotonic() + MAX_SECONDS); usage_log.write("added", sentences=len(fresh))
@@ -527,6 +533,8 @@ class Agent:
             p, _ = router.profile(k.window)
             if p:
                 t.append("APP PROFILE:\n" + p)
+        if self.ways and not private and (w := self.ways.lines(k.window if k else None, task)):
+            t.append("LEARNED BY ITSELF (task: way that already worked here):\n" + w)
         if router.PC_QUESTION.search(task):
             t.append(("PC (the user asks about this, answer with note): " if router.QUESTION.search(task) else "PC: ") + actions.pc_status())
         z = time.localtime(); t.append(f"NOW: {actions.DAYS[z.tm_wday]}, {actions.MONTHS[z.tm_mon - 1]} {z.tm_mday}, {z.tm_hour}:{z.tm_min:02}")

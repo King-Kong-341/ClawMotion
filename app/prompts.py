@@ -90,6 +90,7 @@ If the user mentions a program that is installed on their PC, they almost always
 If the user means a program, open the program on the PC, even if there is a website for it. The website only if the user says browser, page or internet, or the program is not in the list. If the user says they meant something else, never repeat the same thing but take the other way. If the sentence has nothing to do with the open windows, close none of them.
 If you are sure you recognized a misheard word, write heard before the first action, with the exact wrong and the right words, as short as possible. With UNSURE HEARING compare both readings and take what makes sense as a task.
 THE USER'S WISHES always apply, unless the task says something else.
+LEARNED BY ITSELF are ways that already worked on this PC. If one fits the task exactly, take it directly and without looking first. Otherwise ignore it. At (enter text) you write with type what is needed now. If the way did not work this time, look for another one.
 Only write messages down. Send them only if the user explicitly says send in this task.
 Write several lines, bullet points or keywords in a single type with \\n in between. Otherwise several type in a row stick together.
 Deleting text: select it, then key delete. type "" deletes nothing.
@@ -136,6 +137,25 @@ CHANGING THE LAST SONG
 Start with edit_song "TITLE" BPM and write ONLY what becomes different. Everything else stays the same by itself.
 section "NAME" BARS chooses the section, notes replaces the whole track in it. track "NAME" INSTRUMENT VOLUME changes sound or volume, with 0 the track disappears. At the end arrangement and done.
 '''
+
+PROMPT_LEARN = '''You keep a small notebook with ways of operating a Windows PC. You get a task that worked and the steps that were carried out, including the detours.
+Answer ONLY with one line, either
+remember "TASK" = STEP; STEP
+or
+nothing
+
+remember only if all of this is true: It is about operating (opening, closing, switching, setting, finding, saving, exporting something). The way is the same every time. It is simple, 1 to 6 steps. It will surely be needed again. Opening a program counts too, if the user describes it or calls it something else.
+nothing for everything else: making, changing, designing, writing, drawing, constructing, calculating or searching for something, work on the content (shapes, sounds, texts, cells), contents, single files, people, videos or web articles, one-time things, and if the steps do not fully explain the task.
+TASK: 2 to 8 words, in general terms, without names, numbers or contents. If the same task is ALREADY IN THE NOTEBOOK, use exactly its wording.
+STEPS: the end of CARRIED OUT, copied word for word and without gaps up to the last step. You may only leave out what was a detour or a failed attempt at the beginning. The first step has to start from the normal program window, so begin with the menu, not in the middle of it. If (something else) is in the part that is needed: nothing.
+
+Examples
+TASK: save that under another name please, vacation CARRIED OUT: key ctrl+s; key f12; (enter text); key enter -> remember "save under another name" = key f12; (enter text); key enter
+TASK: turn on the dark look CARRIED OUT: click_name "View"; key esc; click_name "Settings"; click_name "Dark" -> remember "turn on the dark design" = click_name "Settings"; click_name "Dark"
+TASK: I have to work something out CARRIED OUT: open "Calculator"; wait_window "Calculator" -> remember "open the calculator" = open "Calculator"; wait_window "Calculator"
+TASK: I need a cube with round corners CARRIED OUT: key shift+a; click_name "Cube"; key ctrl+b -> nothing
+TASK: make the title bold and bigger CARRIED OUT: key ctrl+a; click_name "Bold" -> nothing
+TASK: find me a video about sharks CARRIED OUT: click_name "Search"; (enter text); key enter -> nothing'''
 
 PROMPT_ASSIST = '''A user controls their PC by voice and talks without a pause. You get what has been heard so far, in numbered pieces. The user is still speaking the last piece.
 Answer ONLY with a number: the number of the piece that ends a complete task for the PC which can already be carried out. If several are complete, the highest number.

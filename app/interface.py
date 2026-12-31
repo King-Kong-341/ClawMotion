@@ -279,6 +279,7 @@ class UserInterface(QObject):
                 ak = submenu.addAction(w, lambda n=name, w=w: change_setting(n, w)); ak.setCheckable(True); ak.setChecked(w == is_value); gr.addAction(ak); self.menu_choices[name, w] = ak
         m.addAction("Show history", lambda: self.note.show_text(history(False), seconds=60)); m.addAction("Clear history", lambda: (history(True), self.note.show_text("The history is empty.")))
         m.addAction("Open my wishes", lambda: os.startfile(wishes_file(), "edit"))
+        m.addAction("Open what I learned", lambda: ((DATA / "learned").mkdir(exist_ok=True), os.startfile(DATA / "learned")))
         m.addAction("Open settings", lambda: os.startfile(DATA / "config.toml", "edit")); m.addSeparator(); m.addAction("Quit", quit_app); self.tray.setContextMenu(m); self.tray.show()
 
     @staticmethod

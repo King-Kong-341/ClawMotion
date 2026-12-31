@@ -12,6 +12,7 @@
 | Titles of open windows, names of buttons | **Yes**, with a request |
 | Picture of the active window or the screen | **When needed**, for example when a button can't be found by name |
 | Your remembered wishes and recent requests | **Yes**, so that "undo that" makes sense |
+| Ways it learned by itself | **Yes**, the ones for the open program, with a request |
 | Passwords | ClawMotion never enters them. But anything visible in a window can be on a picture |
 | Usage statistics to the makers of ClawMotion | **No.** There are none |
 
@@ -31,10 +32,11 @@ All of it is in `%LOCALAPPDATA%\Programs\ClawMotion\app`:
 - `logs\history.json`: your last 60 requests and what was done. Typed text is not stored, only its length. You can delete it: right-click the icon next to the clock, **Clear history**.
 - `logs\heard.json`: up to 40 corrected mishearings.
 - `profiles\wishes.txt`: your remembered wishes.
+- `learned\<program>.txt`: simple ways of operating a program that worked, for example `save under another name = key f12; (enter text); key enter`. The folder starts empty. What you typed is not stored there, and nothing is learned from chat programs and private programs. File names and personal words are filtered out, but no filter is perfect. You can read, change or delete the files at any time.
 
 Pictures are kept in memory only, never on disk. For questions like "What did I just do?" it keeps up to 60 small pictures of the last five minutes, also only in memory.
 
-Your sign-in belongs to your own Claude Code and is stored by it. ClawMotion does not read or copy it. Never share the `logs` folder.
+Your sign-in belongs to your own Claude Code and is stored by it. ClawMotion does not read or copy it. Never share the `logs` and `learned` folders.
 
 ## Whose Claude account is used?
 
@@ -65,4 +67,4 @@ So watch what it does, save your work, and press **Esc twice** when something lo
 
 ## Report a problem
 
-Please open an issue. Remove names, window titles and other private details first, and never attach the `logs` folder.
+Please open an issue. Remove names, window titles and other private details first, and never attach the `logs` or `learned` folder.

@@ -354,6 +354,10 @@ class Executor:
         level, reason = safety.check(a, f, names, focus, target)
         if level == safety.FREE and kind in ("click", "double_click", "right_click") and (b := self._corrected_target(a.what, points[0], self.a.element, read_names)):
             points = [b.middle]; names = read_names = self._read(points); level, reason = safety.check(a, f, names, focus, target)  # only away from a harmless spot, and the right button is checked just the same
+        if kind == "click_name":
+            a.target = (kn.name, kn.type_)
+        elif points and kind == "click" and (el := self.a.element):
+            a.target = (el.name, el.type_)  # what really was there, not what Claude calls it
         if level == safety.CONFIRM and safety.already_said(self.sentence, reason):
             level = safety.FREE
         if level == safety.FORBIDDEN:

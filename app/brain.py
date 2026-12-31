@@ -3,7 +3,7 @@ import asyncio, base64, json, os, pathlib, re, tempfile, threading, time, tomlli
 from paths import DATA, BUNDLED
 import usage_log, connection
 from actions import LineStream
-from prompts import PROMPT, PROMPT_SONNET, PROMPT_STRONG, PROMPT_ASSIST
+from prompts import PROMPT, PROMPT_SONNET, PROMPT_STRONG, PROMPT_LEARN, PROMPT_ASSIST
 
 ALLOWED = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-6", "strong": "claude-opus-5-6"}
 WARM = ("haiku", "sonnet")  # "strong" uses the most of the plan: never keep one in reserve
@@ -86,7 +86,7 @@ def without_console():
 INSTALLED_PROGRAMS = ""  # set by Starter.load
 
 
-REPEATABLE = ("BUTTON LIST", "APP PROFILE", "OPEN WINDOWS", "WHAT THE USER DID", "SO FAR")
+REPEATABLE = ("BUTTON LIST", "APP PROFILE", "LEARNED BY ITSELF", "OPEN WINDOWS", "WHAT THE USER DID", "SO FAR")
 
 
 class Session:
@@ -300,6 +300,21 @@ class Brain:
         await run_loop
         if s.tokens > 5000:
             asyncio.ensure_future(self._open_assistant())  # a fresh conversation, so it stays cheap and fast
+
+    def take_note(self, text, answer):
+        """Small question for the notebook of learned ways, in a conversation of its own. If something fails, simply nothing comes."""
+        async def run():
+            s = Session("haiku", PROMPT_LEARN)
+            try:
+                await asyncio.wait_for(s.connect(), 60); q = LineStream(); await asyncio.wait_for(s.send_request(text, None, q), 30)
+                if not q.error:
+                    answer(q.rest())
+            except Exception:
+                pass
+            finally:
+                await s.close()
+        if not self.ended:
+            asyncio.run_coroutine_threadsafe(run(), self.loop)
 
     def cancel(self):
         """Stops the running answer (stop or correction)."""

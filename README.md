@@ -39,6 +39,7 @@ Windows may show a warning, because the setup is not code-signed. [What it means
 - **Works in normal programs.** Browsers, Office, Explorer, Blender, FL Studio and most others. There are no recorded scripts.
 - **Shows you things.** Ask "Where do I export this?" and it circles the button.
 - **Watches along.** "Tell me when the export is done." "Remind me in ten minutes."
+- **Learns while you use it.** It remembers simple ways that worked, like where a program hides its export. The notes start empty, stay readable and you can delete them.
 - **Can take things back.** "Undo what you just did."
 - **Is easy to stop.** Press **Esc twice**, say "Stop", or move the mouse and it pauses.
 

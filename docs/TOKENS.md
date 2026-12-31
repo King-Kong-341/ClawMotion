@@ -67,6 +67,7 @@ Usage counts toward the limits of your Claude plan, together with your other use
 - Simple commands never leave your PC.
 - Clear small talk is dropped on your PC.
 - It plans several steps at once, also across dialogs, so it needs fewer looks at the screen.
+- It remembers simple ways that worked, so it can skip the detour next time. Each new note costs one small question.
 - Pictures are sent only when needed, and an unchanged picture isn't sent twice.
 - After your last request it waits quietly. Silence costs nothing.
 

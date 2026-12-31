@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 app/models/
 app/logs/
+app/learned/
 app/profiles/wishes.txt
 tools/
 build/

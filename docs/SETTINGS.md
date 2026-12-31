@@ -19,6 +19,7 @@ Right-click the ClawMotion icon next to the clock and choose **Open settings**. 
 | `[programs]` | Your own names for programs: `"music" = "Spotify"` | |
 | `[acting] speed` | Clicking speed: `relaxed`, `normal`, `fast` | `"normal"` |
 | `[acting] ask_first` | Ask before deleting, sending, installing and remembering | `true` |
+| `[learning] enabled` | Remember simple ways that worked, in the folder `learned` | `true` |
 | `[watching] error_help` | Offer help when an error message appears | `true` |
 | `[watching] pictures_per_day` | Most automatic pictures per day while it waits for something | `100` |
 | `[private] processes` | Programs whose contents are never sent to Claude | password managers |

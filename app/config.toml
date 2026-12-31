@@ -36,6 +36,9 @@ speed = "normal"         # relaxed, normal or fast
 click_gap = 0.06         # seconds between two clicks in the same window
 ask_first = true         # ask before deleting, sending, installing and remembering. false = don't ask
 
+[learning]
+enabled = true           # remembers simple ways that worked, in the folder learned
+
 [watching]               # watching the screen
 picture_gap = 3          # automatic pictures: at most 1 every 3 seconds
 pictures_per_day = 100   # and at most this many per day

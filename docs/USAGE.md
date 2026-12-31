@@ -46,7 +46,19 @@ Before it deletes, sends or installs something, it asks. Answer "Yes" or "No", o
 
 ![The bar with its text field](images/typing.png)
 
-Right-click the ClawMotion icon next to the clock for clicking speed, marker color, history, your wishes and settings.
+Right-click the ClawMotion icon next to the clock for clicking speed, marker color, history, your wishes, what it learned and settings.
+
+## It learns while you use it
+
+ClawMotion remembers simple ways of operating your programs. If it needed a detour to find something and it worked in the end, it writes down the short way. Next time it can take that way directly.
+
+- **It starts empty.** The folder `learned` fills up only from your own use, one readable text file per program.
+- **Only things that stay the same:** opening, closing, switching, saving, exporting, settings.
+- **Not your work:** building, drawing, writing or searching for something is not remembered. Neither is the text you type.
+- **Say "No, that's wrong" or "Undo that"** right afterwards, and it forgets the way again.
+- **Look at it or delete it:** right-click the icon next to the clock, **Open what I learned**. Delete a line and it is forgotten.
+
+For each new note it asks Claude one small question in the background. To turn learning off, set `enabled = false` under `[learning]` in the settings.
 
 ## Tips
 

@@ -74,7 +74,7 @@ More ideas are in [How to use it](USAGE.md).
 
 ## Update
 
-Close ClawMotion, download the new setup and run it. Your settings, remembered wishes and sign-in stay.
+Close ClawMotion, download the new setup and run it. Your settings, remembered wishes, learned ways and sign-in stay.
 
 ## Uninstall
 
